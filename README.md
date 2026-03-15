@@ -52,3 +52,9 @@ The model achieves reliable performance with measurable evaluation metrics such 
 The system responds quickly and works efficiently on standard CPU-based systems without requiring specialized hardware.
 
 The project successfully demonstrates a complete NLP-based emotion detection pipeline using traditional machine learning techniques.
+
+Project Preview:
+<img width="1871" height="1506" alt="Screenshot 2026-03-15 213133" src="https://github.com/user-attachments/assets/ff513aa0-1583-4f98-b5bc-8448201b5ee7" />
+<img width="1929" height="1481" alt="Screenshot 2026-03-15 213124" src="https://github.com/user-attachments/assets/263c1401-4241-4194-a212-2fccfb892175" />
+<img width="1883" height="1470" alt="Screenshot 2026-03-15 212401" src="https://github.com/user-attachments/assets/0d13b688-f172-40e2-a0e1-65e9545b3d37" />
+<img width="2086" height="1468" alt="Screenshot 2026-03-15 212340" src="https://github.com/user-attachments/assets/d0391afd-e4d5-434d-8b0f-ebda6640ee6e" />
