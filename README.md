@@ -1,61 +1,68 @@
-# Emotion Detection By Texts
+# Emotion Detection from Text
 
-## Objective
-The objective of this project is to build a multilingual emotion detection system that can automatically identify the emotional state expressed in a text input.
+A lightweight **multilingual emotion classifier**: type a message in many languages, and the app predicts emotions like joy, sadness, anger, fear, surprise, and more.
 
-The system supports input in multiple languages by translating the text into a common language (English) and then applying Natural Language Processing (NLP) and Machine Learning (ML) techniques to classify emotions such as joy, sadness, anger, fear, etc.
+## What it does
 
-This project aims to demonstrate:
-- Core NLP preprocessing techniques
-- Feature extraction using TF-IDF
-- Supervised machine learning for text classification
-- Practical handling of multilingual text data
+1. Detect the input language  
+2. Translate non-English text to English  
+3. Clean text (user handles, stopwords via `neattext`)  
+4. Run a trained **XGBoost** pipeline (`.pkl`)  
+5. Show the predicted emotion + confidence and a probability chart  
 
-## Approach
-The system follows a structured NLP pipeline as described below:
+UI is built with **Streamlit**.
 
-### 1. User Input
-The system accepts text input from the user in any supported language.
+## Emotions covered
 
-### 2. Language Detection
-The input language is automatically detected using a language identification module.
+`anger`, `disgust`, `fear`, `joy`, `neutral`, `sadness`, `shame`, `surprise`
 
-### 3. Translation
-If the detected language is not English, the text is translated into English to maintain consistency in processing.
+## Stack
 
-### 4. Text Preprocessing
-The translated text is cleaned and normalized using NLP techniques such as:
-- Lowercasing
-- Tokenization
-- Stopword removal
-- Lemmatization
+- Python 3.12+
+- Streamlit
+- scikit-learn style pipeline saved with `joblib`
+- XGBoost (trained in `train.ipynb`)
+- `googletrans` for language detect / translate
+- `neattext` for cleaning
 
-### 5. Feature Extraction (TF-IDF)
-The preprocessed text is converted into numerical feature vectors using the Term Frequency–Inverse Document Frequency (TF-IDF) technique.
+## Project layout
 
-### 6. Model Training and Classification
-A supervised machine learning classifier (e.g., Logistic Regression or SVM or RandomForest) is trained on an emotion-labeled dataset. The trained model predicts the emotion of the input text based on learned patterns.
+```
+EmotionsBasedOnTexts/
+├── app.py                              # Streamlit app
+├── train.ipynb                         # training / experiments
+├── emotion_detection_xgb_pipeline.pkl  # trained model bundle
+├── pyproject.toml
+└── README.md
+```
 
-### 7. Emotion Output
-The final predicted emotion is displayed as the system output.
+## Setup
 
-## Expected Output
-The system should be able to automatically identify the emotional state expressed in a text input and display the predicted emotion as the system output.
-It supports multilingual text by translating inputs into English before classification.
+```bash
+git clone https://github.com/ASWINN-M/EmotionsBasedOnTexts.git
+cd EmotionsBasedOnTexts
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+pip install streamlit joblib neattext numpy pandas googletrans==4.0.0-rc1 scikit-learn xgboost
+```
 
-The model achieves reliable performance with measurable evaluation metrics such as:
-- Accuracy
-- Precision
-- Recall
-- F1-score
+## Run
 
-The system responds quickly and works efficiently on standard CPU-based systems without requiring specialized hardware.
+```bash
+streamlit run app.py
+```
 
-The project successfully demonstrates a complete NLP-based emotion detection pipeline using traditional machine learning techniques.
+Open the local URL Streamlit prints, type text, hit **Submit**.
 
-Project Preview:
-<img width="2086" height="1468" alt="Screenshot 2026-03-15 212340" src="https://github.com/user-attachments/assets/d0391afd-e4d5-434d-8b0f-ebda6640ee6e" />
-<img width="1929" height="1481" alt="Screenshot 2026-03-15 213124" src="https://github.com/user-attachments/assets/263c1401-4241-4194-a212-2fccfb892175" />
-<img width="1871" height="1506" alt="Screenshot 2026-03-15 213133" src="https://github.com/user-attachments/assets/ff513aa0-1583-4f98-b5bc-8448201b5ee7" />
-<img width="1883" height="1470" alt="Screenshot 2026-03-15 212401" src="https://github.com/user-attachments/assets/0d13b688-f172-40e2-a0e1-65e9545b3d37" />
+## Training
 
+Open `train.ipynb` to inspect data prep, feature extraction, and how `emotion_detection_xgb_pipeline.pkl` was produced. Retrain and overwrite the `.pkl` if you change the model.
+
+## Portfolio
+
+Featured on: [ASWINN-M/Portfolio](https://github.com/ASWINN-M/Portfolio)  
+Live: https://ASWINN-M.github.io/Portfolio/
+
+## Screenshots
+
+See images embedded at the bottom of the previous project write-ups on GitHub (user-attachments), or run the app locally for a live demo.
